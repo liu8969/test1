@@ -1,0 +1,27 @@
+{
+  "name": "docplatform-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "antd": "^5.22",
+    "axios": "^1.7",
+    "react": "^18.3",
+    "react-dom": "^18.3",
+    "react-router-dom": "^6.28",
+    "quill": "^2.0",
+    "luckysheet": "^2.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3",
+    "@types/react-dom": "^18.3",
+    "@vitejs/plugin-react": "^4.3",
+    "typescript": "~5.6",
+    "vite": "^6.0"
+  }
+}

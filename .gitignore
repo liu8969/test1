@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+*.egg
+dist/
+.eggs/
+
+# Node
+node_modules/
+dist/
+
+# Environment
+.env
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Generated context files
+CLAUDE.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+pgdata/
+minio_data/

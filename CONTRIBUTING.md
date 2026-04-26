@@ -215,6 +215,74 @@ Closes #58
 
 ---
 
+## 5. 开发环境搭建
+
+### 5.1 包管理器
+
+本项目使用 **uv** 作为 Python 包管理器，替代 pip。
+
+uv 由 Rust 编写，解析和安装速度远快于 pip，且自带锁文件（`uv.lock`）保证依赖版本一致性。
+
+**安装 uv**：
+
+```bash
+# macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# 或使用 pip 安装
+pip install uv
+```
+
+### 5.2 后端开发环境
+
+```bash
+# 进入后端目录
+cd backend
+
+# 创建虚拟环境并安装所有依赖（自动读取 pyproject.toml 和 uv.lock）
+uv sync
+
+# 启动开发服务器
+uv run uvicorn src.interfaces.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+### 5.3 添加新依赖
+
+```bash
+cd backend
+
+# 添加运行时依赖
+uv add <package-name>
+
+# 添加开发依赖
+uv add --dev <package-name>
+
+# 同步锁文件
+uv sync
+```
+
+### 5.4 前端开发环境
+
+```bash
+# 进入前端目录
+cd frontend
+
+# 安装依赖
+npm install
+
+# 启动开发服务器
+npm run dev
+```
+
+### 5.5 Docker 基础设施
+
+```bash
+# 在项目根目录启动 PostgreSQL + Redis + MinIO
+docker compose up -d
+```
+
+---
+
 ## 附录：Git 规范 Skill
 
 本规范的第 1、2 部分已分别制作成两个 Claude Code Skill：
